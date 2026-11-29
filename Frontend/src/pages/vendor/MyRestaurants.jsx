@@ -50,8 +50,8 @@ export default function MyRestaurants() {
     <div className="min-h-screen flex flex-col bg-fooddash-cream text-fooddash-charcoal">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+      <main className="flex-1 w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8 items-start">
           <VendorSidebar user={user} />
 
           <div className="flex-1 w-full space-y-6">
@@ -61,7 +61,7 @@ export default function MyRestaurants() {
               actions={
                 <Link
                   to="/vendor/restaurants/create"
-                  className="h-11 px-6 rounded-full bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-2"
+                  className="h-11 px-5 sm:px-6 rounded-full bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
                   <PlusCircle size={16} />
                   <span>Add Restaurant</span>

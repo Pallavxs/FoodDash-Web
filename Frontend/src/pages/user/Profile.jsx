@@ -39,7 +39,7 @@ export default function Profile() {
     <div className="min-h-screen flex flex-col bg-fooddash-cream text-fooddash-charcoal">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <main className="flex-1 w-full max-w-[1000px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-12">
         <PageHeader
           title="Account Profile"
           subtitle="Manage your personal information, delivery addresses, and account preferences."
@@ -47,21 +47,21 @@ export default function Profile() {
           backText="Back to Dashboard"
         />
 
-        <div className="bg-white rounded-outer shadow-card border border-[#E4DCD0]/80 overflow-hidden mb-8">
+        <div className="bg-white rounded-2xl sm:rounded-outer shadow-card border border-[#E4DCD0]/80 overflow-hidden mb-6 sm:mb-8">
           {/* Header Banner */}
-          <div className="bg-gradient-to-r from-primary/10 via-primary-soft to-amber-100/30 p-6 sm:p-8 border-b border-[#E4DCD0]/60 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+          <div className="bg-gradient-to-r from-primary/10 via-primary-soft to-amber-100/30 p-5 sm:p-8 border-b border-[#E4DCD0]/60 flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 text-center sm:text-left">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-primary to-primary-dark text-white flex items-center justify-center font-heading font-extrabold text-3xl shadow-card shrink-0">
               {displayName ? displayName[0].toUpperCase() : 'U'}
             </div>
 
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-[#E4DCD0] text-primary text-xs font-bold uppercase tracking-wider mb-2">
                 <span>{displayRole}</span>
               </div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-fooddash-charcoal">
+              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-fooddash-charcoal truncate">
                 {displayName}
               </h1>
-              <p className="text-xs sm:text-sm text-fooddash-muted mt-0.5">
+              <p className="text-xs sm:text-sm text-fooddash-muted mt-0.5 truncate">
                 {displayEmail}
               </p>
             </div>
@@ -69,7 +69,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={handleLogout}
-              className="h-[42px] px-5 rounded-full bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
+              className="w-full sm:w-auto justify-center h-[42px] px-5 rounded-full bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer"
             >
               <LogOut size={15} />
               <span>Sign Out</span>
@@ -77,7 +77,7 @@ export default function Profile() {
           </div>
 
           {/* Personal Information Grid */}
-          <div className="p-6 sm:p-8 flex flex-col gap-6">
+          <div className="p-4 sm:p-8 flex flex-col gap-5 sm:gap-6">
             <h3 className="font-heading text-lg font-extrabold text-fooddash-charcoal">
               Personal Information
             </h3>

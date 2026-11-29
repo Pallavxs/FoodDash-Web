@@ -97,15 +97,15 @@ export default function MenuManagement() {
     <div className="min-h-screen flex flex-col bg-fooddash-cream text-fooddash-charcoal">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+      <main className="flex-1 w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8 items-start">
           <VendorSidebar user={user} />
 
           <div className="flex-1 w-full space-y-6">
             {/* Page Header with Action */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-fooddash-charcoal">
+                <h1 className="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-fooddash-charcoal">
                   Menu Management
                 </h1>
                 <p className="text-xs sm:text-sm text-fooddash-muted mt-1">
@@ -113,14 +113,14 @@ export default function MenuManagement() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
                 {/* Restaurant Dropdown Selector */}
                 {vendorRestaurants.length > 0 && (
-                  <div className="relative">
+                  <div className="relative w-full sm:w-auto">
                     <select
                       value={selectedRestaurantId}
                       onChange={(e) => setSelectedRestaurantId(e.target.value)}
-                      className="h-11 pl-9 pr-8 rounded-xl bg-white border border-[#E4DCD0] shadow-xs text-xs font-bold text-fooddash-charcoal appearance-none outline-none focus:border-primary cursor-pointer"
+                      className="w-full sm:w-auto h-11 pl-9 pr-8 rounded-xl bg-white border border-[#E4DCD0] shadow-xs text-xs font-bold text-fooddash-charcoal appearance-none outline-none focus:border-primary cursor-pointer"
                     >
                       {vendorRestaurants.map((r) => {
                         const rId = r._id || r.id;
@@ -138,7 +138,7 @@ export default function MenuManagement() {
 
                 <Link
                   to={currentRestaurantId ? `/vendor/restaurants/${currentRestaurantId}/menu/create` : '/vendor/restaurants/create'}
-                  className="h-11 px-5 rounded-full bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-2 shrink-0"
+                  className="h-11 px-5 rounded-full bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-2 w-full sm:w-auto shrink-0"
                 >
                   <PlusCircle size={16} />
                   <span>Add Menu Item</span>

@@ -9,9 +9,9 @@ import loginBanner from '../../assets/images/login-banner.png';
  */
 export default function AuthCard({ mode = 'register', children }) {
   return (
-    <div className="w-full min-h-[520px] lg:min-h-[560px] max-h-[720px] bg-white rounded-outer shadow-card border border-[#E4DCD0]/80 flex flex-col lg:flex-row overflow-hidden transition-all duration-300">
+    <div className="w-full min-h-0 lg:min-h-[560px] max-h-none lg:max-h-[720px] bg-white rounded-2xl sm:rounded-outer shadow-card border border-[#E4DCD0]/80 flex flex-col lg:flex-row overflow-hidden transition-all duration-300">
       {/* Left Food Hero Visual (50% on desktop) */}
-      <section className="lg:flex-[0_0_50%] lg:w-[50%] relative overflow-hidden flex flex-col justify-between p-5 sm:p-7 lg:p-7 bg-[#1A1614] min-h-[200px] lg:min-h-full">
+      <section className="lg:flex-[0_0_50%] lg:w-[50%] relative overflow-hidden flex flex-col justify-between p-4 sm:p-7 bg-[#1A1614] min-h-[140px] sm:min-h-[180px] lg:min-h-full">
         {/* High-res food background photo */}
         <img
           src={loginBanner}
@@ -76,7 +76,7 @@ export default function AuthCard({ mode = 'register', children }) {
       </section>
 
       {/* Right Form Column (50% on desktop) */}
-      <section className="lg:flex-[0_0_50%] lg:w-[50%] flex items-center justify-center p-5 sm:p-6 lg:p-7 bg-white relative overflow-y-auto">
+      <section className="lg:flex-[0_0_50%] lg:w-[50%] flex items-center justify-center p-5 sm:p-6 lg:p-7 bg-white relative overflow-visible lg:overflow-y-auto">
         <div className="w-full max-w-[360px] mx-auto flex flex-col justify-center">
           {children}
         </div>

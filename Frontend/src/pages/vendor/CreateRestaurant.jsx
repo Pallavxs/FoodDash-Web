@@ -163,11 +163,11 @@ export default function CreateRestaurant() {
     <div className="min-h-screen flex flex-col bg-fooddash-cream text-fooddash-charcoal">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+      <main className="flex-1 w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8 items-start">
           <VendorSidebar user={user} />
 
-          <div className="flex-1 w-full max-w-[920px] space-y-6">
+          <div className="flex-1 w-full max-w-full lg:max-w-[920px] space-y-6">
             <PageHeader
               title="Add New Restaurant"
               subtitle="Register a new kitchen or partner branch to the FoodDash delivery network."
@@ -182,7 +182,7 @@ export default function CreateRestaurant() {
               </div>
             )}
 
-            <div className="bg-white rounded-outer border border-[#E4DCD0]/80 p-6 sm:p-10 shadow-card space-y-8">
+            <div className="bg-white rounded-2xl sm:rounded-outer border border-[#E4DCD0]/80 p-4 sm:p-8 md:p-10 shadow-card space-y-6 sm:space-y-8">
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* 1. Restaurant Information */}
                 <div className="space-y-4">
@@ -485,10 +485,10 @@ export default function CreateRestaurant() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="pt-6 border-t border-[#E4DCD0]/70 flex items-center justify-end gap-3">
+                <div className="pt-6 border-t border-[#E4DCD0]/70 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
                   <Link
                     to="/vendor/restaurants"
-                    className="h-12 px-6 rounded-full border border-stone-300 hover:bg-stone-100 text-fooddash-charcoal font-bold text-xs transition-colors flex items-center justify-center"
+                    className="w-full sm:w-auto h-12 px-6 rounded-full border border-stone-300 hover:bg-stone-100 text-fooddash-charcoal font-bold text-xs transition-colors flex items-center justify-center"
                   >
                     Cancel
                   </Link>
@@ -496,7 +496,7 @@ export default function CreateRestaurant() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-12 px-8 rounded-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="w-full sm:w-auto h-12 px-8 rounded-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     {loading ? (
                       <>

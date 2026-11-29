@@ -163,11 +163,11 @@ export default function EditFood() {
     <div className="min-h-screen flex flex-col bg-fooddash-cream text-fooddash-charcoal">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+      <main className="flex-1 w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8 items-start">
           <VendorSidebar user={user} />
 
-          <div className="flex-1 w-full max-w-[960px] space-y-6">
+          <div className="flex-1 w-full max-w-full lg:max-w-[960px] space-y-6">
             <PageHeader
               title="Edit Menu Item"
               subtitle={dishName ? `Update recipe details, pricing, and availability for ${dishName}.` : 'Update recipe details, pricing, and availability.'}
@@ -182,7 +182,7 @@ export default function EditFood() {
               </div>
             )}
 
-            <div className="bg-white rounded-outer border border-[#E4DCD0]/80 p-6 sm:p-10 shadow-card">
+            <div className="bg-white rounded-2xl sm:rounded-outer border border-[#E4DCD0]/80 p-4 sm:p-8 md:p-10 shadow-card">
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* 2-Column Desktop Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -427,11 +427,11 @@ export default function EditFood() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="pt-6 border-t border-[#E4DCD0]/70 flex items-center justify-end gap-3">
+                <div className="pt-6 border-t border-[#E4DCD0]/70 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="h-12 px-6 rounded-full border border-stone-300 hover:bg-stone-100 text-fooddash-charcoal font-bold text-xs transition-colors flex items-center justify-center cursor-pointer"
+                    className="w-full sm:w-auto h-12 px-6 rounded-full border border-stone-300 hover:bg-stone-100 text-fooddash-charcoal font-bold text-xs transition-colors flex items-center justify-center cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -439,7 +439,7 @@ export default function EditFood() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="h-12 px-8 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="w-full sm:w-auto h-12 px-8 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     {loading ? (
                       <>

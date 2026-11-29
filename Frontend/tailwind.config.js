@@ -42,6 +42,25 @@ export default {
         button: '0 10px 24px -6px rgba(229, 43, 35, 0.42)',
         'button-hover': '0 14px 28px -6px rgba(229, 43, 35, 0.55)',
       },
+      keyframes: {
+        slideInLeft: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        scaleIn: {
+          '0%': { transform: 'scale(0.85)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+      },
+      animation: {
+        slideInLeft: 'slideInLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        fadeIn: 'fadeIn 0.2s ease-out forwards',
+        scaleIn: 'scaleIn 0.2s ease-out forwards',
+      },
     },
   },
   plugins: [],

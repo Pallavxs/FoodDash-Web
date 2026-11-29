@@ -112,20 +112,21 @@ export default function VendorOrders() {
     <div className="min-h-screen flex flex-col bg-fooddash-cream text-fooddash-charcoal">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+      <main className="flex-1 w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-8 items-start">
           <VendorSidebar user={user} />
 
           <div className="flex-1 w-full space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <PageHeader
                 title="Kitchen Order Management"
                 subtitle="Live incoming tickets, kitchen preparation board, and dispatch status."
+                className="mb-0"
               />
               <button
                 type="button"
                 onClick={() => dispatch(fetchVendorOrders())}
-                className="h-10 px-4 rounded-xl border border-[#E4DCD0] bg-white hover:bg-stone-50 text-xs font-bold text-fooddash-charcoal flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                className="self-start sm:self-auto h-10 px-4 rounded-xl border border-[#E4DCD0] bg-white hover:bg-stone-50 text-xs font-bold text-fooddash-charcoal flex items-center gap-1.5 transition-all shadow-xs cursor-pointer shrink-0"
                 title="Refresh Orders"
               >
                 <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
@@ -134,71 +135,71 @@ export default function VendorOrders() {
             </div>
 
             {/* KPI Statistics Strip */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              <div className="bg-white rounded-outer p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 border border-rose-100">
-                  <Clock size={22} />
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+              <div className="bg-white rounded-2xl sm:rounded-outer p-3.5 sm:p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-3 sm:gap-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 border border-rose-100">
+                  <Clock size={20} className="sm:w-[22px] sm:h-[22px]" />
                 </div>
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
+                <div className="min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
                     Pending
                   </span>
-                  <span className="font-heading text-2xl font-extrabold text-fooddash-charcoal">
+                  <span className="font-heading text-lg sm:text-2xl font-extrabold text-fooddash-charcoal truncate block">
                     {pendingCount} orders
                   </span>
-                  <span className="text-[10px] text-rose-600 font-bold block mt-0.5">
+                  <span className="text-[10px] text-rose-600 font-bold block mt-0.5 truncate">
                     {pendingCount > 0 ? 'Needs acceptance' : '0 awaiting'}
                   </span>
                 </div>
               </div>
 
-              <div className="bg-white rounded-outer p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
-                  <AlertCircle size={22} />
+              <div className="bg-white rounded-2xl sm:rounded-outer p-3.5 sm:p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-3 sm:gap-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100">
+                  <AlertCircle size={20} className="sm:w-[22px] sm:h-[22px]" />
                 </div>
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
+                <div className="min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
                     Preparing
                   </span>
-                  <span className="font-heading text-2xl font-extrabold text-fooddash-charcoal">
+                  <span className="font-heading text-lg sm:text-2xl font-extrabold text-fooddash-charcoal truncate block">
                     {preparingCount} orders
                   </span>
-                  <span className="text-[10px] text-amber-600 font-bold block mt-0.5">
+                  <span className="text-[10px] text-amber-600 font-bold block mt-0.5 truncate">
                     {preparingCount > 0 ? 'In kitchen cooking' : '0 in kitchen'}
                   </span>
                 </div>
               </div>
 
-              <div className="bg-white rounded-outer p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
-                  <Bike size={22} />
+              <div className="bg-white rounded-2xl sm:rounded-outer p-3.5 sm:p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-3 sm:gap-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
+                  <Bike size={20} className="sm:w-[22px] sm:h-[22px]" />
                 </div>
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
+                <div className="min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
                     On Delivery
                   </span>
-                  <span className="font-heading text-2xl font-extrabold text-fooddash-charcoal">
+                  <span className="font-heading text-lg sm:text-2xl font-extrabold text-fooddash-charcoal truncate block">
                     {onDeliveryCount} orders
                   </span>
-                  <span className="text-[10px] text-blue-600 font-bold block mt-0.5">
+                  <span className="text-[10px] text-blue-600 font-bold block mt-0.5 truncate">
                     {onDeliveryCount > 0 ? 'Dispatched' : '0 dispatched'}
                   </span>
                 </div>
               </div>
 
-              <div className="bg-white rounded-outer p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
-                  <CheckCircle2 size={22} />
+              <div className="bg-white rounded-2xl sm:rounded-outer p-3.5 sm:p-5 border border-[#E4DCD0]/80 shadow-sm flex items-center gap-3 sm:gap-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                  <CheckCircle2 size={20} className="sm:w-[22px] sm:h-[22px]" />
                 </div>
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
+                <div className="min-w-0">
+                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-fooddash-muted block">
                     Completed
                   </span>
-                  <span className="font-heading text-2xl font-extrabold text-fooddash-charcoal">
+                  <span className="font-heading text-lg sm:text-2xl font-extrabold text-fooddash-charcoal truncate block">
                     {completedCount} orders
                   </span>
-                  <span className="text-[10px] text-emerald-600 font-bold block mt-0.5">
-                    ₹{totalDeliveredRevenue.toLocaleString()} total revenue
+                  <span className="text-[10px] text-emerald-600 font-bold block mt-0.5 truncate">
+                    ₹{totalDeliveredRevenue.toLocaleString()} rev
                   </span>
                 </div>
               </div>
@@ -254,7 +255,7 @@ export default function VendorOrders() {
                   return (
                     <div
                       key={order._id || order.id}
-                      className="bg-white rounded-outer border border-[#E4DCD0]/80 p-6 shadow-sm hover:shadow-card transition-all space-y-5"
+                      className="bg-white rounded-2xl sm:rounded-outer border border-[#E4DCD0]/80 p-4 sm:p-6 shadow-sm hover:shadow-card transition-all space-y-4 sm:space-y-5"
                     >
                       {/* Order Card Header */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4DCD0]/70">
@@ -264,7 +265,7 @@ export default function VendorOrders() {
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-heading font-extrabold text-lg text-fooddash-charcoal">
+                              <span className="font-heading font-extrabold text-base sm:text-lg text-fooddash-charcoal">
                                 #{(order._id || order.id).slice(-6).toUpperCase()}
                               </span>
                               <span className="text-xs text-fooddash-muted">•</span>
@@ -280,7 +281,7 @@ export default function VendorOrders() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center justify-between sm:justify-end gap-3">
                           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${badge.color}`}>
                             <span className={`w-2 h-2 rounded-full ${badge.dot}`} />
                             <span>{badge.label}</span>
@@ -298,8 +299,8 @@ export default function VendorOrders() {
                       </div>
 
                       {/* Middle Section: Customer Info & Items */}
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <div className="lg:col-span-4 p-4 rounded-2xl bg-fooddash-cream/40 border border-[#E4DCD0]/70 space-y-2.5 text-xs">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+                        <div className="lg:col-span-4 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-fooddash-cream/40 border border-[#E4DCD0]/70 space-y-2.5 text-xs">
                           <span className="font-heading font-bold text-xs uppercase tracking-wider text-fooddash-muted block">
                             Customer Details
                           </span>
@@ -324,15 +325,15 @@ export default function VendorOrders() {
                                   key={idx}
                                   className="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-stone-50 border border-stone-100"
                                 >
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-extrabold text-primary w-5 text-center">
+                                  <div className="flex items-center gap-2 min-w-0">
+                                    <span className="font-extrabold text-primary w-5 text-center shrink-0">
                                       {item.quantity}x
                                     </span>
-                                    <span className="font-semibold text-fooddash-charcoal">
+                                    <span className="font-semibold text-fooddash-charcoal truncate">
                                       {item.menuItem?.name || item.name || 'Menu Dish'}
                                     </span>
                                   </div>
-                                  <span className="font-bold text-fooddash-charcoal">
+                                  <span className="font-bold text-fooddash-charcoal shrink-0 ml-2">
                                     ₹{(item.price || item.menuItem?.price || 0) * item.quantity}
                                   </span>
                                 </div>
@@ -343,8 +344,8 @@ export default function VendorOrders() {
                       </div>
 
                       {/* Order Footer Actions & Total */}
-                      <div className="pt-4 border-t border-[#E4DCD0]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
+                      <div className="pt-4 border-t border-[#E4DCD0]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                        <div className="flex items-center justify-between sm:justify-start gap-3">
                           <div>
                             <span className="text-[11px] text-fooddash-muted block">Payment</span>
                             <span className="font-semibold text-xs text-fooddash-charcoal">
@@ -360,9 +361,9 @@ export default function VendorOrders() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2.5 flex-wrap">
+                        <div className="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
                           {updatingId === order._id ? (
-                            <div className="flex items-center gap-2 text-xs font-bold text-stone-500">
+                            <div className="flex items-center justify-center gap-2 text-xs font-bold text-stone-500 w-full sm:w-auto py-2">
                               <Loader2 size={16} className="animate-spin text-primary" />
                               <span>Updating order...</span>
                             </div>
@@ -372,7 +373,7 @@ export default function VendorOrders() {
                                 <button
                                   type="button"
                                   onClick={() => handleStatusChange(order._id, 'preparing')}
-                                  className="h-10 px-6 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-1.5 cursor-pointer"
+                                  className="w-full sm:w-auto h-10 px-5 sm:px-6 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                   <CheckCircle2 size={15} />
                                   <span>Accept & Start Preparing</span>
@@ -383,7 +384,7 @@ export default function VendorOrders() {
                                 <button
                                   type="button"
                                   onClick={() => handleStatusChange(order._id, 'out_for_delivery')}
-                                  className="h-10 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-1.5 cursor-pointer"
+                                  className="w-full sm:w-auto h-10 px-5 sm:px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                   <Bike size={15} />
                                   <span>Mark Out for Delivery</span>
@@ -394,7 +395,7 @@ export default function VendorOrders() {
                                 <button
                                   type="button"
                                   onClick={() => handleStatusChange(order._id, 'delivered')}
-                                  className="h-10 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center gap-1.5 cursor-pointer"
+                                  className="w-full sm:w-auto h-10 px-5 sm:px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-button hover:shadow-button-hover transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                   <CheckCircle2 size={15} />
                                   <span>Mark as Delivered</span>
@@ -402,7 +403,7 @@ export default function VendorOrders() {
                               )}
 
                               {order.status === 'delivered' && (
-                                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                                <span className="w-full sm:w-auto justify-center inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
                                   <CheckCircle2 size={14} />
                                   <span>Order Completed</span>
                                 </span>

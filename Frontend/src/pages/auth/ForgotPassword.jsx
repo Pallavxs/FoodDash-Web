@@ -17,7 +17,7 @@ export default function ForgotPassword() {
 
   return (
     <AuthCard mode="login">
-      <div className="flex items-center justify-center mb-2 select-none">
+      <div className="hidden lg:flex items-center justify-center mb-2 select-none">
         <Link to="/" className="inline-flex items-center group">
           <span className="font-heading text-xl sm:text-2xl font-black tracking-tight text-fooddash-charcoal leading-none">
             Food<span className="text-primary">Dash</span>

@@ -43,7 +43,7 @@ export default function AuthLayout({
       </header>
 
       {/* Main Stage: Compact and balanced width */}
-      <main className="relative z-10 flex-1 flex items-center justify-center w-full max-w-[1020px] mx-auto py-1">
+      <main className="relative z-10 flex-1 flex items-center justify-center w-full max-w-[1020px] mx-auto py-2 sm:py-4">
         {children}
       </main>
 
