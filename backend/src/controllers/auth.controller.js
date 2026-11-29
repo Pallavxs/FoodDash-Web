@@ -10,27 +10,46 @@ const authTokenResponse = async (user, res, message) => {
       role: user.role,
     },
     config.JWT_SECRET,
-    { expiresIn: "1 day" },
+    {
+      expiresIn: "1d",
+    }
   );
-
-  res.cookie("accessToken", accessToken);
-  res.cookie("token", accessToken);
 
   const refreshToken = jwt.sign(
     {
       id: user._id,
       role: user.role,
     },
-    config.JWT_SECRET,
-    { expiresIn: "7d" }
+    config.JWT_REFRESH_SECRET || config.JWT_SECRET,
+    {
+      expiresIn: "7d",
+    }
   );
 
-  res.cookie("refreshToken", refreshToken);
+  const isProduction = process.env.NODE_ENV === "production";
 
-  res.status(200).json({
+  const accessCookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000,
+    path: "/",
+  };
+
+  const refreshCookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: "/",
+  };
+
+  res.cookie("accessToken", accessToken, accessCookieOptions);
+
+  res.cookie("refreshToken", refreshToken, refreshCookieOptions);
+
+  return res.status(200).json({
     message,
-    accessToken,
-    refreshToken,
     user: {
       id: user._id,
       name: user.name,
@@ -101,9 +120,18 @@ export async function logout(req, res) {
   try {
     const token = req.cookies.accessToken || req.cookies.token;
 
-    res.clearCookie("accessToken", { path: "/" });
-    res.clearCookie("token", { path: "/" });
-    res.clearCookie("refreshToken", { path: "/" });
+    res.clearCookie("accessToken", { path: "/" }, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+    res.clearCookie("refreshToken", { path: "/" }, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
 
     if (!token) {
       return res.status(200).json({ message: "Already logged out" });
@@ -151,8 +179,18 @@ export async function refreshToken(req, res) {
       { expiresIn: "1 day" }
     );
 
-    res.cookie("accessToken", accessToken);
-    res.cookie("token", accessToken);
+    res.cookie("accessToken", accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+    res.cookie("token", accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
 
     return res.status(200).json({
       success: true,
